@@ -32,6 +32,8 @@ export const workloadSchema = z.object({
     "coding",
     "reasoning",
     "translation",
+    "rag-qa",
+    "agentic",
     "other",
   ]),
 

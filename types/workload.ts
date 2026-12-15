@@ -21,6 +21,8 @@ export type TaskType =
   | "coding"
   | "reasoning"
   | "translation"
+  | "rag-qa"
+  | "agentic"
   | "other";
 
 export interface AIModel {

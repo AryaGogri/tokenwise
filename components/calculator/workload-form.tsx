@@ -34,17 +34,21 @@ import type {
 
 const STORAGE_KEY = "tokenwise-workloads-v1";
 
+
 const TASKS: { value: TaskType; label: string }[] = [
   { value: "classification", label: "Classification" },
   { value: "extraction", label: "Data extraction" },
   { value: "summarization", label: "Summarization" },
-  { value: "customer-support", label: "Customer support" },
+  { value: "customer-support", label: "Chat / Customer support" },
   { value: "content-generation", label: "Content generation" },
-  { value: "coding", label: "Coding" },
+  { value: "coding", label: "Code generation" },
   { value: "reasoning", label: "Reasoning" },
   { value: "translation", label: "Translation" },
+  { value: "rag-qa", label: "RAG / Q&A" },
+  { value: "agentic", label: "Agentic / Multi-step" },
   { value: "other", label: "Other" },
 ];
+
 
 const inputStyle =
   "mt-2 w-full rounded-xl border border-white/10 bg-[#080d0b] px-4 py-3 text-sm text-white outline-none transition focus:border-emerald-400";
@@ -408,9 +412,9 @@ function WorkloadEditor() {
                     })
                   }
                 >
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
+                 <option value="low">Cheapest that works</option>
+                 <option value="medium">Good enough is fine</option>
+                 <option value="high">Must stay frontier</option>
                 </select>
               </label>
 
