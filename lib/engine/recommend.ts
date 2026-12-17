@@ -31,7 +31,8 @@ const MAX_RECOMMENDATION_TOKENS = 32768;
 const MAX_OUTPUT_TOKENS = 8192;
 
 export function recommendModels(
-  workload: Workload
+  workload: Workload,
+  limit = 3
 ): ModelRecommendation[] {
   const currentCost = calculateMonthlyCost(workload);
 
@@ -99,5 +100,5 @@ export function recommendModels(
         a.monthlyCost - b.monthlyCost ||
         a.model.id.localeCompare(b.model.id)
     )
-    .slice(0, 3);
+    .slice(0, limit);
 }
