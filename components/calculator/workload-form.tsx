@@ -1,6 +1,12 @@
 
 "use client";
 
+import ResultsDashboard from "@/components/results/results-dashboard";
+import {
+  optimizeWorkloads,
+  type OptimizationReport,
+} from "@/lib/engine/optimize";
+
 import {
   useEffect,
   useState,
@@ -9,7 +15,6 @@ import {
 import {
   Plus,
   Trash2,
-  CheckCircle2,
   Calculator,
   Layers3,
   Database,
@@ -124,7 +129,7 @@ function WorkloadEditor() {
     useState<Workload[]>(loadWorkloads);
 
   const [errors, setErrors] = useState<string[]>([]);
-  const [validated, setValidated] = useState(false);
+  const [report, setReport] = useState<OptimizationReport | null>(null);
 
   useEffect(() => {
     try {
@@ -149,7 +154,7 @@ function WorkloadEditor() {
       )
     );
 
-    setValidated(false);
+    setReport(null);
     setErrors([]);
   }
 
@@ -173,7 +178,7 @@ function WorkloadEditor() {
       workload,
     ]);
 
-    setValidated(false);
+    setReport(null);
     setErrors([]);
   }
 
@@ -184,7 +189,7 @@ function WorkloadEditor() {
       previous.filter((workload) => workload.id !== id)
     );
 
-    setValidated(false);
+    setReport(null);
     setErrors([]);
   }
 
@@ -202,7 +207,7 @@ function WorkloadEditor() {
         })
       );
 
-      setValidated(false);
+      setReport(null);
       return;
     }
 
@@ -212,12 +217,21 @@ function WorkloadEditor() {
 
     if (invalidModels.length > 0) {
       setErrors(["Please select a valid AI model."]);
-      setValidated(false);
+      setReport(null);
       return;
     }
 
     setErrors([]);
-    setValidated(true);
+    try {
+      setReport(optimizeWorkloads(result.data));
+    } catch (error) {
+      setReport(null);
+      setErrors([
+        error instanceof Error
+          ? error.message
+          : "Unable to calculate workload costs.",
+      ]);
+    }
   }
 
   return (
@@ -533,18 +547,10 @@ function WorkloadEditor() {
         className="flex w-full items-center justify-center gap-3 rounded-xl bg-emerald-400 px-6 py-4 font-semibold text-black transition hover:bg-emerald-300"
       >
         <Calculator size={20} />
-        Validate workloads
+        Analyze my AI costs
       </button>
 
-      {validated && (
-        <div
-          role="status"
-          className="flex items-center gap-3 rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-5 text-emerald-400"
-        >
-          <CheckCircle2 size={22} />
-          All workloads are valid and ready for cost analysis.
-        </div>
-      )}
+      {report && <ResultsDashboard report={report} />}
     </form>
   );
 }
