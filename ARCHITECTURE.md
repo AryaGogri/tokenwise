@@ -182,3 +182,53 @@ production deployment are not implemented yet.
 
 Individual provider context limits and model
 quality classifications require further review.
+
+## AI Intake Architecture
+
+```mermaid
+flowchart TD
+    A[User Description] --> B[Next.js API Route]
+    B --> C[Zod Input Validation]
+    C --> D[Supabase Security Check]
+    D --> E{Request Allowed?}
+    E -->|Yes| F[Gemini API]
+    E -->|No| G[Manual Input Fallback]
+    F --> H[Structured JSON Response]
+    H --> I[Zod Output Validation]
+    I --> J[Editable Workload Review]
+    J --> K[Deterministic Cost Engine]
+    K --> L[Optimization Dashboard]
+    I -->|Invalid Response| G
+```
+
+### Backend Security
+
+The AI intake endpoint validates incoming descriptions
+before sending requests to Gemini.
+
+Supabase maintains persistent API rate-limit records
+and daily budget reservations. Atomic database
+operations prevent concurrent requests from exceeding
+the configured reservation limit.
+
+### Spending Protection
+
+- Maximum daily reservation: $5 USD.
+- Reservation per request: $0.50 USD.
+- Maximum AI requests per UTC day: 10.
+- Rate limit: Three requests per IP per fixed minute
+  on the intended production hosting platform.
+- Development requests share a rate-limit bucket.
+
+Reservations are conservative estimates rather than
+actual provider charges. Failed requests are not refunded
+automatically.
+
+### Failure Handling
+
+If Gemini or Supabase is unavailable, users can continue
+using the manual workload calculator.
+
+The AI layer extracts workload information but does not
+perform financial calculations. All cost calculations
+remain deterministic and independently testable.

@@ -3,7 +3,7 @@
 
 ## Day 1 — 2026-12-16
 
-**Hours worked:** [Enter actual hours]
+
 
 **Shipped today:**
 - Finalized the project name and technology stack.
@@ -45,7 +45,7 @@ strategies, automated tests and results dashboard.
 
 ## Day 2 — 2026-12-17
 
-**Hours worked:** [Enter actual hours]
+
 
 **Shipped today:**
 - Implemented deterministic token cost calculations.
@@ -89,3 +89,36 @@ Integrate Gemini for plain-English workload intake,
 structured JSON responses, editable inferred fields,
 schema validation, manual fallback, rate limiting
 and a hard daily API spending cap.
+
+## Day 3 — 2026-12-18
+
+
+**Shipped today:**
+- Configured Gemini API integration.
+- Implemented structured workload extraction using natural language.
+- Designed Zod schemas for validating AI-generated responses.
+- Added AI input and editable workload review interfaces.
+- Set up Supabase for persistent backend storage.
+- Implemented database-backed rate limiting.
+- Implemented conservative daily AI budget reservations capped at $5.
+- Added manual input fallback for AI service failures.
+- Added tests for AI input and output validation.
+
+**Learned:**
+- Structured LLM output and schema validation.
+- Server-side environment variable management.
+- Prompt engineering for information extraction.
+- PostgreSQL database functions and Row Level Security.
+- API rate limiting and AI spending protection.
+
+**Stuck on:**
+- Next.js client directive placement.
+- Compatibility between route runtime configuration and Cache Components.
+- Configuring Gemini and Supabase credentials securely.
+
+**Tomorrow:**
+- Implement persistent and shareable optimization reports.
+- Add customer lead capture.
+- Integrate email delivery.
+- Create dynamic report metadata and social sharing previews.
+

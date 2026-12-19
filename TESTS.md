@@ -62,3 +62,43 @@ npm test
 
 AI intake, API validation and security tests
 will be added during subsequent development.
+
+## Day 3 — AI Intake Validation
+
+Test file: `tests/intake.test.ts`
+
+| Test | Expected Result |
+|---|---|
+| Valid description | Accepted |
+| Empty description | Rejected |
+| Oversized description | Rejected |
+| Valid AI output | Accepted |
+| Unsupported model ID | Rejected |
+| Negative token quantity | Rejected |
+| Missing information | Null values accepted |
+| Invalid inferred field | Rejected |
+| More than five workloads | Rejected |
+
+## Running Tests
+
+npm test
+
+## Additional Quality Checks
+
+npm run lint
+
+npm run typecheck
+
+npm run build
+
+## Manual Verification
+
+- Single workload extraction.
+- Multiple workload extraction.
+- Editing AI-generated workloads.
+- Manual calculator availability.
+- Persistence after refreshing the page.
+- Database budget reservation records.
+- Rate limit and daily budget enforcement.
+
+Record actual verification results before final submission.

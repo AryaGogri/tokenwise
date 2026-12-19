@@ -1,6 +1,6 @@
-
 "use client";
 
+import AIIntake from "./ai-intake";
 import ResultsDashboard from "@/components/results/results-dashboard";
 import {
   optimizeWorkloads,
@@ -259,7 +259,13 @@ function WorkloadEditor() {
           Add example workload
         </button>
       </div>
-
+      <AIIntake
+        onApply={(extractedWorkloads) => {
+          setWorkloads(extractedWorkloads);
+          setReport(null);
+          setErrors([]);
+        }}
+      />
       {workloads.map((workload, index) => {
         const model = getModelById(workload.modelId);
         const provider = model?.provider || PROVIDERS[0];
